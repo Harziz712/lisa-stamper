@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lisa Stamper website draft</title>
+<meta name="claude:search" content="A draft personal website for an intuitive life and business mentor, author and speaker, built with real WebGL. Visitors scroll through a hero with floating gold and glass 3D shapes behind a cut-out portrait, a scroll-lit statement, offers, a folder course browser, a spinnable 3D globe of stages, a 3D book that opens on scroll, testimonials and contact. Ivory, forest green and gold, like a luxury speaker or coaching portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800;900&family=Playfair+Display:ital,wght@1,500;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f2ea;--ink:#141210;--mut:#5d574e;--card:#fffdf8;--line:#e2dbcd;--green:#1d3b2c;--green2:#12261c;--gold:#c9a24a;--gold2:#f1d78e;--goldtxt:#8a6a1f}
+*{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.05;margin:0}
+.it{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500}
+.band{padding-block:clamp(64px,9vw,130px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kick{color:var(--goldtxt);font-weight:600;font-size:14px;margin:0 0 12px}
+h2{font-size:clamp(36px,5.4vw,64px);font-weight:800;letter-spacing:-.025em}
+.lead{color:var(--mut);max-width:58ch;margin:16px 0 0;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink);font-family:inherit;transition:transform .3s}
+.btn.dark{background:#141210;color:#f6f2ea;border-color:#141210}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1408;border:0}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ph{display:inline-block;font-size:12px;font-weight:600;color:#7a5a12;background:#f6e6b8;border-radius:6px;padding:2px 8px}
+.line{display:block;overflow:hidden;padding-bottom:.06em}.line>span{display:inline-block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#loader{position:fixed;inset:0;z-index:200;background:var(--green2);color:var(--gold2);display:flex;flex-direction:column;justify-content:flex-end;padding:max(5vw,20px)}
+#loader b{font-size:clamp(80px,20vw,260px);font-weight:900;line-height:.8;letter-spacing:-.05em}
+#loader span{font-size:14px;color:#9fb6a7;margin-bottom:12px}
+.js-off #loader{display:none}
+#cur,#cur2{position:fixed;left:0;top:0;z-index:300;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%)}
+#cur{width:8px;height:8px;background:var(--gold)}
+#cur2{width:40px;height:40px;border:1px solid var(--gold);transition:width .3s,height .3s,background .3s}
+#cur2.big{width:74px;height:74px;background:rgba(201,162,74,.12)}
+@media (hover:none),(max-width:900px){#cur,#cur2{display:none}}
+</style>
+<div id="loader" aria-hidden="true"><span>Lisa Stamper · Intuitive Life &amp; Business Mentor</span><b id="lnum">0</b></div>
+<div id="cur" aria-hidden="true"></div><div id="cur2" aria-hidden="true"></div>
+
+<style>
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(5vw,16px);transition:background .4s,transform .4s}
+header.solid{background:rgba(246,242,234,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.hide{transform:translateY(-110%)}
+.logo{font-weight:800;font-size:19px;text-decoration:none}
+.logo .it{color:var(--goldtxt);font-size:23px}.logo b{color:var(--gold)}
+nav.top{display:flex;gap:24px;font-size:14px;font-weight:500}
+nav.top a{text-decoration:none;color:var(--mut);position:relative}
+nav.top a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:1.5px;background:var(--gold);transition:right .3s}
+nav.top a:hover::after{right:0}
+.hbtn{display:flex;gap:8px}.hbtn .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media(max-width:900px){nav.top{display:none}}
+@media(max-width:420px){.hbtn .ghost{display:none}}
+</style>
+<header id="hdr">
+  <a class="logo" href="#top" aria-label="Lisa Stamper, home"><span class="it">L</span>isa Stamper<b>.</b></a>
+  <nav class="top" aria-label="Main"><a href="#work">Work with me</a><a href="#courses">Courses</a><a href="#book">Book</a><a href="#speaking">Speaking</a><a href="#about">About</a></nav>
+  <div class="hbtn"><a class="btn ghost" href="#book">The book</a><a class="btn dark mag" href="#contact">Apply <span aria-hidden="true">→</span></a></div>
+</header>
+
+<style>
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 50% 85%,#efdfb6 0%,rgba(239,223,182,0) 70%),var(--bg)}
+.name{position:absolute;top:15%;left:0;right:0;text-align:center;font-weight:900;font-size:clamp(56px,15vw,250px);letter-spacing:-.045em;line-height:.85;white-space:nowrap;margin:0;color:var(--ink);z-index:1}
+.name .ch{display:inline-block}
+#hero3d{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.cut{position:absolute;z-index:3;left:0;right:0;margin-inline:auto;width:fit-content;bottom:0;height:min(76svh,820px);pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 100%)}
+.cut img{height:100%;width:auto;filter:drop-shadow(0 30px 40px rgba(40,25,0,.28))}
+.badge{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;background:rgba(255,253,248,.86);backdrop-filter:blur(10px);padding:10px 16px 10px 10px;border-radius:16px;font-weight:600;font-size:clamp(13px,1.2vw,15px);box-shadow:0 18px 40px -14px rgba(30,20,0,.35);white-space:nowrap}
+.badge i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;font-style:normal;font-size:15px;color:#fff}
+.b1{left:8%;top:47%;rotate:-6deg}.b2{right:7%;top:42%;rotate:5deg}.b3{left:12%;top:72%;rotate:3deg}.b4{right:9%;top:70%;rotate:-4deg}
+.cue{position:absolute;z-index:4;right:max(3vw,14px);bottom:36px;writing-mode:vertical-rl;font-size:12px;letter-spacing:.2em;color:var(--mut);background:none;border:0;cursor:pointer;font-family:inherit;display:flex;gap:12px;align-items:center}
+.cue::after{content:"";width:1px;height:54px;background:linear-gradient(var(--gold),var(--gold)) 0 -54px/1px 54px no-repeat,var(--line);animation:cue 1.8s infinite}
+@keyframes cue{to{background-position:0 54px,0 0}}
+.avail{position:absolute;z-index:4;left:max(3vw,14px);bottom:30px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--mut)}
+.avail::before{content:"";width:9px;height:9px;border-radius:50%;background:#3fae6a;box-shadow:0 0 0 4px #3fae6a33}
+@media(max-width:700px){.name{top:19%}.b1{left:3%;top:40%}.b2{right:3%;top:50%}.b3{left:4%;top:80%}.b4,.avail{display:none}.cut{height:66svh}}
+</style>
+<section class="hero" id="top" aria-label="Introduction">
+  <h1 class="name" id="bigname" aria-label="Lisa Stamper">LISA STAMPER</h1>
+  <canvas id="hero3d" aria-hidden="true"></canvas>
+  <div class="cut" id="cut"><img src="img/lisa-cut.webp" alt="Lisa Stamper with arms raised in celebration"></div>
+  <div class="badge b1"><i style="background:linear-gradient(135deg,#f1d78e,#b88a2a)">✦</i>Intuitive Channel</div>
+  <div class="badge b2"><i style="background:#1d3b2c">◆</i>Best-Selling Author</div>
+  <div class="badge b3"><i style="background:#141210">◎</i>Global Speaker</div>
+  <div class="badge b4"><i style="background:linear-gradient(135deg,#c9a24a,#7a5a12)">∞</i>Creator of The Sovereign Codes™</div>
+  <p class="avail">Now accepting mentorship applications</p>
+  <button class="cue" id="cue">SCROLL TO EXPLORE</button>
+</section>
+
+<style>
+.marq{background:var(--green);color:#f3e6c4;overflow:hidden;padding:20px 0;position:relative;z-index:5}
+.track{display:flex;width:max-content;font-weight:600;font-size:clamp(16px,1.7vw,20px)}
+.track span{display:flex;align-items:center;gap:44px;padding-right:44px;white-space:nowrap}
+.track span::after{content:"✦";color:var(--gold)}
+.marq small{display:block;text-align:center;font-size:13px;color:#b9cbbd;margin-bottom:10px}
+</style>
+<section class="marq" aria-label="As featured in">
+  <small>As seen on and featured with</small>
+  <div class="track" id="press"></div>
+</section>
+
+<style>
+.believe{background:var(--green2);color:#f3eee4;text-align:center;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.words{font-weight:800;font-size:clamp(36px,6.6vw,96px);line-height:1.06;letter-spacing:-.03em;max-width:1150px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;column-gap:.27em}
+.words span{display:inline-block;color:rgba(243,238,228,.16);transition:transform .25s}
+.words span.hot{transform:translateY(-6px) scale(1.06)}
+.believe .kick{color:var(--gold)}
+.believe p.sub{color:#b9cbbd;margin:30px auto 0;max-width:60ch}
+.believe .hint{font-size:13px;color:#7f9a88;margin-top:20px}
+</style>
+<section class="band believe" id="believe" aria-label="What Lisa believes">
+  <p class="kick">What I believe</p>
+  <p class="words" id="words">You didn't come here to play small. You came here to change the game.</p>
+  <p class="sub">For the visionaries, game changers, entrepreneurs, healers, light workers and mission-driven souls ready to go all in on their mission and build a life they're wildly in love with.</p>
+  <p class="hint">Scroll to light it up · move your cursor through the words</p>
+</section>
+
+<style>
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:46px;perspective:1200px}
+.offer{position:relative;border-radius:28px;overflow:hidden;min-height:480px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;color:#fff;text-decoration:none;isolation:isolate;transform-style:preserve-3d;transition:transform .2s}
+.offer img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;z-index:-2;transition:transform .8s}
+.offer::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 25%,rgba(10,14,11,.94))}
+.offer::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at var(--x,50%) var(--y,0%),rgba(241,215,142,.35),transparent 45%);opacity:0;transition:opacity .3s}
+.offer:hover::after{opacity:1}.offer:hover img{transform:scale(1.06)}
+.offer .n{position:absolute;top:22px;left:24px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.offer h3{font-size:clamp(26px,2.5vw,32px);font-weight:800;transform:translateZ(40px)}
+.offer p{margin:10px 0 16px;color:#e4ddcf;font-size:15px;transform:translateZ(25px)}
+.offer .go{font-weight:600;color:var(--gold2);transform:translateZ(30px)}
+@media(max-width:860px){.offers{grid-template-columns:minmax(0,1fr)}.offer{min-height:360px}}
+</style>
+<section class="band" id="work">
+  <div class="wrap">
+    <p class="kick">Work with Lisa</p>
+    <h2 class="split">Three ways to <span class="it">go all in.</span></h2>
+    <p class="lead">Channeled guidance from your spirit team, combined with real-world strategy and personal mentorship, so your biggest visions come to life fast.</p>
+    <div class="offers">
+      <a class="offer rv" href="#contact"><img src="img/podcast.webp" alt=""><span class="n">1:1</span><h3>Private mentorship</h3><p>Direct channeled guidance and strategy for your life, mission and business, one on one with Lisa.</p><span class="go">Apply now →</span></a>
+      <a class="offer rv" href="#courses"><img src="img/talk.webp" alt=""><span class="n">Self-paced</span><h3>Courses</h3><p>Six programs on purpose, money, success and the divine feminine. Start today, go at your pace.</p><span class="go">Browse courses →</span></a>
+      <a class="offer rv" href="#contact"><img src="img/crowd.webp" alt=""><span class="n">In person</span><h3>Retreats &amp; masterminds</h3><p>Sold-out transformational retreats and masterminds with a room of people as committed as you.</p><span class="go">Join the waitlist →</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.courses{background:var(--card);border-block:1px solid var(--line)}
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:30px 18px;margin-top:46px}
+.folder{background:none;border:0;padding:0;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink)}
+.fshape{position:relative;aspect-ratio:1.25;border-radius:6px 14px 14px 14px;background:linear-gradient(160deg,var(--c1),var(--c2));transition:transform .4s cubic-bezier(.2,.8,.2,1.2);box-shadow:0 18px 30px -18px rgba(0,0,0,.5);transform-origin:bottom}
+.fshape::before{content:"";position:absolute;top:-10px;left:0;width:44%;height:16px;border-radius:8px 10px 0 0;background:var(--c1)}
+.paper{position:absolute;inset:14% 9% 0;background:#fff;border-radius:6px;transform:translateY(12%);transition:transform .4s cubic-bezier(.2,.8,.2,1.3);box-shadow:0 -4px 10px rgba(0,0,0,.06)}
+.paper::before{content:"";position:absolute;left:12%;right:30%;top:16%;height:5px;border-radius:3px;background:#e7dfcd;box-shadow:0 12px 0 #efe8d9,0 24px 0 #efe8d9}
+.front{position:absolute;inset:auto 0 0 0;height:72%;border-radius:10px 14px 14px 14px;background:linear-gradient(160deg,var(--c1),var(--c2));transform-origin:bottom;transition:transform .4s cubic-bezier(.2,.8,.2,1.2)}
+.front b{position:absolute;left:12px;bottom:10px;font-size:13px;color:#fff;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+.folder:hover .paper,.folder[aria-expanded=true] .paper{transform:translateY(-18%)}
+.folder:hover .front,.folder[aria-expanded=true] .front{transform:perspective(400px) rotateX(-28deg)}
+.folder span.t{display:block;margin-top:14px;font-weight:600;font-size:15px;line-height:1.3}
+.folder small{color:var(--mut);font-size:13px}
+.panel{margin-top:36px;border-radius:24px;background:var(--bg);border:1px solid var(--line);padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.panel h3{font-size:clamp(26px,3vw,38px);font-weight:800}
+.panel p{color:var(--mut);margin:10px 0 18px}
+.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.panel li{display:flex;gap:10px;font-size:15px}.panel li::before{content:"✦";color:var(--gold)}
+@media(max-width:760px){.panel{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band courses" id="courses">
+  <div class="wrap">
+    <p class="kick">Courses</p>
+    <h2 class="split">Six programs. <span class="it">Pick your door.</span></h2>
+    <p class="lead">Open a folder to see what's inside. Checkout runs on Lisa's existing Kajabi store.</p>
+    <div class="folders" id="folders"></div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.globesec{background:var(--green2);color:#f3eee4;overflow:hidden}
+.globesec .kick{color:var(--gold)}
+.ggrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:30px;align-items:center}
+.gbox{position:relative;width:100%;aspect-ratio:1;max-width:640px;margin:0 auto;cursor:grab;touch-action:pan-y}
+.gbox:active{cursor:grabbing}
+#globe3d{width:100%;height:100%;display:block}
+.stages{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+.stages span{border:1px solid #3c6450;border-radius:999px;padding:6px 14px;font-size:14px;color:#dfe8e1}
+.gsel{margin:24px 0;min-height:56px;font-size:18px;color:var(--gold2);font-weight:600}
+.gnote{font-size:13px;color:#9fb6a7;text-align:center;margin-top:10px}
+@media(max-width:860px){.ggrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band globesec" id="speaking">
+  <div class="wrap ggrid">
+    <div>
+      <p class="kick">Speaking</p>
+      <h2 class="split">Stages around <span class="it">the world.</span></h2>
+      <p class="lead" style="color:#c9d6cd">From Harvard to Times Square: talks on intuition, mindset, purpose, empowerment, overcoming adversity, and personal and business mastery.</p>
+      <p style="margin:24px 0 8px;font-weight:600">Shared the stage with</p>
+      <div class="stages" id="stages"></div>
+      <p class="gsel" id="gsel" aria-live="polite">Spin the globe and tap a stage.</p>
+      <a class="btn gold mag" href="https://www.lisastamper.com/speaker-page" target="_blank" rel="noopener">Book Lisa to speak →</a>
+    </div>
+    <div>
+      <div class="gbox" id="gbox"><canvas id="globe3d" aria-label="3D globe of stages and media where Lisa has appeared"></canvas></div>
+      <p class="gnote">Drag to spin · Tap a photo or stage</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.booksec{position:relative;background:linear-gradient(180deg,var(--bg),#efe5cf)}
+.bookpin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,70px);align-items:center;min-height:100svh;padding:90px max(5vw,16px) 50px;max-width:1340px;margin:0 auto}
+.bookstage{position:relative;aspect-ratio:1;width:100%;max-width:620px;margin:0 auto}
+#book3d{width:100%;height:100%;display:block}
+.proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0}
+.proof div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.proof b{display:block;font-size:clamp(26px,3vw,36px);font-weight:800;color:var(--goldtxt);line-height:1.1}
+.proof span{font-size:14px;color:var(--mut)}
+blockquote{margin:0 0 24px;padding:0;font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(20px,2.2vw,26px);line-height:1.35}
+blockquote cite{display:block;margin-top:10px;font:500 14px Poppins,sans-serif;color:var(--mut);font-style:normal}
+@media(max-width:860px){.bookpin{grid-template-columns:minmax(0,1fr);padding-top:70px}.bookstage{max-width:420px}}
+</style>
+<section class="booksec" id="book">
+  <div class="bookpin" id="bookpin">
+    <div class="bookstage"><canvas id="book3d" aria-label="3D model of the book The Success Codes, which opens as you scroll"></canvas></div>
+    <div>
+      <p class="kick">Award-winning book</p>
+      <h2 class="split">Unlock the success <span class="it">you were born for.</span></h2>
+      <p class="lead">A practical guide to stepping into your power and building success, purpose and fulfillment, with workbook pages at the back so you act on what you learn.</p>
+      <div class="proof">
+        <div><b>Times Square</b><span>Debuted on the Nasdaq billboard in New York</span></div>
+        <div><b>#5</b><span>BookAuthority's 20 Best New Success Books to Read in 2024</span></div>
+      </div>
+      <blockquote>“This powerful book dismantles the myths of our conditioning that have held us captive.”<cite>Marci Shimoff, #1 New York Times best-selling author</cite></blockquote>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn dark mag" href="https://www.amazon.ca/Success-Codes-Real-Money-Everything/dp/B0CVF8BLYF" target="_blank" rel="noopener">Buy on Amazon →</a><a class="btn" href="https://www.lisastamper.com/the-success-codes" target="_blank" rel="noopener">Read more</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{background:var(--card);border-block:1px solid var(--line)}
+.agrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,70px);align-items:start}
+.portrait{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/5;background:radial-gradient(circle at 50% 35%,#2f5a44,#12261c 75%);margin:0}
+.portrait img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:92%;width:auto;max-width:none}
+.portrait .ring{position:absolute;inset:12% 14% auto;aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(241,215,142,.5)}
+.portrait figcaption{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(255,255,255,.92);color:#141210;border-radius:14px;padding:12px 16px;font-weight:600;font-size:14px}
+.portrait figcaption span{color:#2f8a55;font-size:13px}
+.bigtitle{font-weight:900;font-size:clamp(56px,9vw,128px);letter-spacing:-.045em;line-height:.85;margin:0 0 26px}
+.bigtitle .it{color:var(--goldtxt);font-weight:500}
+.about p.t{margin:0 0 16px;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0}
+.stats div{border-top:2px solid var(--ink);padding-top:12px}
+.stats b{display:block;font-size:clamp(30px,3.8vw,48px);font-weight:800;line-height:1}
+.stats span{font-size:13px;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;background:var(--bg)}
+@media(max-width:820px){.agrid{grid-template-columns:minmax(0,1fr)}.portrait{max-width:440px}}
+</style>
+<section class="band about" id="about">
+  <div class="wrap agrid">
+    <figure class="portrait rv"><div class="ring"></div><img src="img/lisa-head.webp" alt="Portrait of Lisa Stamper smiling, holding a microphone"><figcaption>Lisa Stamper <span>● Taking new clients</span></figcaption></figure>
+    <div>
+      <h2 class="bigtitle">ABOUT <span class="it">Lisa</span></h2>
+      <p class="t rv">Lisa Stamper is an intuitive channel, best-selling author, international speaker and entrepreneur, and the creator of The Sovereign Codes™.</p>
+      <p class="t rv" style="color:var(--mut)">Channeling isn't something she occasionally does. It's how she and her clients have built books, worldwide speaking, sold-out events, retreats, masterminds, freedom lifestyles and businesses they genuinely love. She has worked with thousands of people around the globe and toured the world and North America several times.</p>
+      <div class="stats">
+        <div class="rv"><b>1000s</b><span>People mentored worldwide</span></div>
+        <div class="rv"><b class="cnt" data-n="6">6</b><span>Top universities spoken at</span></div>
+        <div class="rv"><b class="cnt" data-n="6">6</b><span>Signature courses</span></div>
+      </div>
+      <div class="tags" id="tags"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.proc{background:var(--bg);overflow:hidden}
+.prochead{padding:clamp(64px,9vw,120px) max(5vw,16px) 30px;max-width:1340px;margin:0 auto}
+.hwrap{overflow:hidden}
+.htrack{display:flex;gap:22px;padding:10px max(5vw,16px) clamp(64px,9vw,120px);width:max-content}
+.step{width:min(440px,78vw);border-radius:28px;background:var(--card);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;flex:none}
+.step .pic{aspect-ratio:4/3;overflow:hidden}
+.step img{width:100%;height:100%;object-fit:cover}
+.step div.tx{padding:22px 24px 26px}
+.step b{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:800}
+.step b i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:var(--gold2);font-size:15px;font-style:normal}
+.step p{color:var(--mut);font-size:16px;margin:10px 0 0}
+@media(max-width:900px){.htrack{width:auto;flex-direction:column}.step{width:100%}}
+</style>
+<section class="proc" id="process">
+  <div class="prochead">
+    <p class="kick">How we work together</p>
+    <h2 class="split">From a quiet knowing <span class="it">to real-world creation.</span></h2>
+    <p class="lead">Draft wording for Lisa to confirm.</p>
+  </div>
+  <div class="hwrap" id="hwrap"><div class="htrack" id="htrack"></div></div>
+</section>
+
+<style>
+.testi{background:var(--green);color:#f3eee4;overflow:hidden}
+.testi .kick{color:var(--gold)}
+.trow{display:flex;gap:16px;width:max-content;margin-top:20px}
+.tcard{width:min(420px,82vw);flex:none;border-radius:24px;padding:26px;background:#24473a;border:1px solid #33594a;display:flex;flex-direction:column;gap:14px}
+.tcard .stars{color:var(--gold2);letter-spacing:3px}
+.tcard q{font-family:"Playfair Display",serif;font-style:italic;font-size:21px;line-height:1.35}
+.tcard footer{margin-top:auto;font-weight:600;font-size:14px}
+.tcard footer span{display:block;color:#9fb6a7;font-weight:400}
+.tcard.phc{background:transparent;border:1.5px dashed #5b8370}
+.tcard.phc q{color:#9fb6a7}.tcard .ph{align-self:flex-start}
+</style>
+<section class="band testi" id="love" style="padding-inline:0">
+  <div class="wrap" style="padding-inline:max(5vw,16px)">
+    <p class="kick">Extraordinary people, extraordinary transformations</p>
+    <h2 class="split">Hear it <span class="it">from them.</span></h2>
+  </div>
+  <div style="margin-top:40px"><div class="trow" id="t1"></div><div class="trow" id="t2"></div></div>
+</section>
+
+<style>
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,16px) 8px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 auto;margin:0;scroll-snap-align:start;border-radius:22px;overflow:hidden;height:clamp(280px,34vw,440px)}
+.gal img{height:100%;width:auto;object-fit:cover;transition:transform .8s}
+.gal figure:hover img{transform:scale(1.05)}
+.galhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:0 auto 30px;max-width:1340px;padding-inline:max(5vw,16px)}
+.arrows{display:flex;gap:8px}.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+</style>
+<section style="padding-block:clamp(64px,9vw,110px)" aria-label="Moments">
+  <div class="galhead"><h2 class="split">Moments <span class="it">on the mission.</span></h2><div class="arrows"><button id="prev" aria-label="Previous photo">←</button><button id="next" aria-label="Next photo">→</button></div></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Photo gallery"></div>
+</section>
+
+<style>
+.contact{background:var(--green2);color:#f3eee4}
+.contact .kick{color:var(--gold)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,60px);align-items:start}
+.contact h2{font-size:clamp(46px,7.6vw,110px);letter-spacing:-.045em}
+.contact h2 .it{color:var(--gold2)}
+.mail{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:28px 0;padding:10px 10px 10px 20px;background:#0d1d15;border:1px solid #2e4c3c;border-radius:999px;width:fit-content;max-width:100%}
+.mail a{font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.mail button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--gold2);color:#1a1408;font-weight:600;cursor:pointer;font-family:inherit}
+.socials{display:flex;flex-wrap:wrap;gap:8px}
+.socials a{border:1px solid #3c6450;border-radius:999px;padding:8px 16px;text-decoration:none;font-size:14px;font-weight:500;transition:background .3s,color .3s}
+.socials a:hover{background:#f3eee4;color:#141210}
+.chat{background:#f6f2ea;color:#141210;border-radius:28px;padding:22px;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.chat .who{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid #e2dbcd}
+.chat .who img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.chat .who b{display:block}.chat .who span{font-size:13px;color:#2f8a55}
+.msgs{display:flex;flex-direction:column;gap:10px;padding:16px 0;min-height:150px}
+.bub{max-width:86%;padding:10px 14px;border-radius:18px 18px 18px 4px;background:#fff;border:1px solid #e2dbcd;font-size:15px}
+.bub.me{align-self:flex-end;background:#141210;color:#f6f2ea;border-color:#141210;border-radius:18px 18px 4px 18px}
+.chat form{display:grid;gap:10px}
+.chat input{width:100%;min-height:48px;border-radius:14px;border:1px solid #d6cdbb;padding:0 14px;font:16px Poppins,sans-serif;background:#fff;color:#141210}
+.chat .row{display:flex;gap:8px}.chat .row input{flex:1}
+.chat .row button{width:48px;min-height:48px;border-radius:14px;border:0;background:#141210;color:#f1d78e;font-size:18px;cursor:pointer}
+.chat .note{font-size:13px;color:#6b645a;margin:8px 0 0}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <p class="kick">Apply</p>
+      <h2 class="split">If your soul lit up, <span class="it">listen to that.</span></h2>
+      <p class="lead" style="color:#c9d6cd">There's no other work like this in the world. Apply for private mentorship, ask about retreats, or book Lisa for your stage.</p>
+      <div class="mail"><a href="mailto:lisa@thesovereigncodes.com">lisa@thesovereigncodes.com</a><button id="copy" type="button">Copy</button></div>
+      <div class="socials">
+        <a href="https://www.instagram.com/lisastamperintuitive" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/lisastamperintuitive" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.linkedin.com/in/lisastamper/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.tiktok.com/@intuitivelisastamper" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+    <div class="chat rv" aria-label="Join the list">
+      <div class="who"><img src="img/hat.webp" alt=""><div><b>Lisa's inner circle</b><span>● Events, retreats &amp; course discounts</span></div></div>
+      <div class="msgs" id="msgs"><div class="bub">Hey love ✦ Want to be the first to know about upcoming events, retreats, activations and courses?</div><div class="bub">Drop your name and email and I'll send you exclusive discounts.</div></div>
+      <form id="join">
+        <input id="jname" name="name" placeholder="Your first name" autocomplete="given-name" required aria-label="First name">
+        <div class="row"><input id="jemail" name="email" type="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email"><button aria-label="Join">↑</button></div>
+      </form>
+      <p class="note">Draft: on launch this connects to the Kajabi email list.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+footer.site{background:#0b1710;color:#d9e2db}
+.fmarq{overflow:hidden;padding:22px 0;border-bottom:1px solid #22382b;color:#f1d78e}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:30px;padding:54px max(5vw,16px) 30px;max-width:1340px;margin:0 auto}
+.fgrid p.h{color:#8faa98;font-size:13px;margin:0 0 10px}
+.fgrid nav a{display:block;text-decoration:none;padding:4px 0}
+.fgrid nav a:hover{color:#f1d78e}
+.fbig{font-weight:900;font-size:clamp(48px,13.5vw,200px);letter-spacing:-.05em;line-height:.8;text-align:center;padding:0 16px;margin:10px 0 0;user-select:none;white-space:nowrap;overflow:hidden;background:linear-gradient(180deg,#1f3a2b,#0b1710);-webkit-background-clip:text;background-clip:text;color:transparent}
+.legal{max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 40px;font-size:13px;color:#7f968a;line-height:1.55}
+.legal b{color:#b9cbbd}
+.fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:#8faa98;padding:16px max(5vw,16px) 30px;max-width:1340px;margin:0 auto;border-top:1px solid #22382b}
+.totop{background:none;border:1px solid #3c6450;color:inherit;border-radius:999px;padding:8px 16px;cursor:pointer;font-family:inherit;margin-top:14px}
+@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fgrid>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="site">
+  <div class="fmarq"><div class="track" id="ftrack"></div></div>
+  <div class="fgrid">
+    <div><p class="h">Ready to change the game?</p><a class="btn gold mag" href="#contact">Apply for mentorship →</a><br><button class="totop" id="totop">Back to top ↑</button></div>
+    <nav aria-label="Footer"><p class="h">Menu</p><a href="#work">Work with me</a><a href="#courses">Courses</a><a href="#book">The Success Codes</a><a href="#speaking">Speaking</a><a href="#about">About</a></nav>
+    <nav aria-label="Elsewhere"><p class="h">Elsewhere</p><a href="https://www.instagram.com/lisastamperintuitive" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/lisastamperintuitive" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/in/lisastamper/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.tiktok.com/@intuitivelisastamper" target="_blank" rel="noopener">TikTok</a></nav>
+  </div>
+  <p class="fbig" aria-hidden="true">Lisa Stamper</p>
+  <div class="legal"><b>Disclaimers:</b> This site, community, courses and coaching are for educational use only. Earnings and income representations made by Lisa Stamper and her advertisers/sponsors are aspirational statements of earnings potential only. Testimonials and other examples are exceptional, non-typical results and are not a guarantee that you or others will achieve the same results; individual results vary and depend on your capacity, work ethic, business skills and experience, motivation, the economy and other factors. You are responsible for your own actions and results. Lisa Stamper, The Sovereign Codes Inc. and her other creations claim no responsibility for any liability, loss, damage or alleged issue arising directly or indirectly from the use, application or interpretation of any information. By using this site or registering for any courses, retreats, coaching, products or free resources, you accept full responsibility for your decisions, actions, finances, health and results.</div>
+  <div class="fbot"><span>© 2026 Lisa Stamper · The Sovereign Codes Inc.</span><span>Draft redesign. Checkout and sign-ups stay on Kajabi.</span></div>
+</footer>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/RoomEnvironment.js"></script>
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/lenis.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (min-width:901px)').matches;
+const small=innerWidth<700;
+const hasG=!!window.gsap,has3=!!window.THREE;
+if(hasG&&window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
+
+/* ---------- content ---------- */
+const press=['ABC','NBC','FOX','Times Square','Apple TV','iHeart','Barnes & Noble','Digital Journal','Million Dollar Network','Boss Moves','Beauty Box'];
+const pr=press.map(p=>`<span>${esc(p)}</span>`).join('');$('#press').innerHTML=pr+pr;
+const fw=['Intuitive channel','Best-selling author','Global speaker','The Sovereign Codes™','Retreats & masterminds'];
+const fr=fw.map(p=>`<span>${esc(p)}</span>`).join('');$('#ftrack').innerHTML=fr+fr+fr;
+
+const K='https://www.lisastamper.com/';
+const courses=[
+ {n:'Your Most Extraordinary Life',d:'A 12-module journey of self-discovery, healing and empowerment.',p:['12 modules','Self-discovery & healing','Step-by-step empowerment'],u:K+'yourmostextraordinarylife',c:['#c9a24a','#8a6a1f']},
+ {n:'Surviving to Thriving',d:'Move from getting by and feeling stuck to thriving in every area of life.',p:['Break the stuck cycle','Rebuild your energy','Thrive in all areas'],u:K+'resource_redirect/landing_pages/2149195693',c:['#2f6b4f','#1d3b2c']},
+ {n:'Wealth From Soul',d:'Redefine your relationship with money and open up to abundance.',p:['Heal your money story','Soul-led wealth','Attract abundance'],u:K+'resource_redirect/landing_pages/2149424609',c:['#e0b75a','#a67c2a']},
+ {n:'Soul Aligned Success',d:'Balance energy and strategy for success that lasts.',p:['Energy + strategy','Aligned decisions','Lasting results'],u:K+'resource_redirect/landing_pages/2148954245',c:['#3b3530','#141210']},
+ {n:'Awakening To The Divine Feminine',d:'Connect with your inner gifts and create the life you desire.',p:['Reclaim your gifts','Feminine power','Create with ease'],u:K+'resource_redirect/landing_pages/2149177347',c:['#b5536a','#7a2d40']},
+ {n:'Live A Life You Love Mega Bundle',d:'All five courses above plus every bonus, in one bundle.',p:['All 5 courses','Every bonus included','Best value'],u:K+'resource_redirect/offers/NQEJyqyS',c:['#f1d78e','#c9a24a']}
+];
+const F=$('#folders');
+F.innerHTML=courses.map((c,i)=>`<button class="folder" data-i="${i}" aria-expanded="false" aria-controls="panel" style="--c1:${c.c[0]};--c2:${c.c[1]}"><div class="fshape"><div class="paper"></div><div class="front"><b>${i===5?'Bundle':'Course '+(i+1)}</b></div></div><span class="t">${esc(c.n)}</span><small>Open folder</small></button>`).join('');
+function openC(i,anim){
+  const c=courses[i];
+  F.querySelectorAll('.folder').forEach((b,j)=>b.setAttribute('aria-expanded',j===i));
+  const P=$('#panel');
+  P.innerHTML=`<div><p class="kick">${i===5?'Bundle':'Course '+(i+1)} of 6</p><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p><a class="btn dark" href="${c.u}" target="_blank" rel="noopener">View on Lisa's store →</a></div><ul>${c.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  if(anim&&hasG&&!still)gsap.from(P.children,{y:24,opacity:0,duration:.6,stagger:.08,ease:'power3.out'});
+}
+F.addEventListener('click',e=>{const b=e.target.closest('.folder');if(b)openC(+b.dataset.i,1)});
+openC(0);
+
+$('#stages').innerHTML=['Deepak Chopra','Les Brown','Neale Donald Walsch','Elena Cardone','JJ Virgin','Jack Canfield'].map(n=>`<span>${esc(n)}</span>`).join('');
+$('#tags').innerHTML=['Intuition','Mindset','Purpose','Passion','Alignment','Empowerment','Overcoming adversity','Business mastery','Prosperity'].map(t=>`<span>${esc(t)}</span>`).join('');
+
+const steps=[
+ {t:'Apply',d:'Tell Lisa where you are and the vision you know is waiting for you.',i:'img/timessq.webp'},
+ {t:'Channel',d:'Lisa channels direct guidance from your spirit team about your path.',i:'img/hat.webp'},
+ {t:'Strategy',d:'Guidance becomes a clear, practical plan for your life or business.',i:'img/panel.webp'},
+ {t:'Create',d:'With mentorship along the way, your vision comes to life, fast.',i:'img/stage.webp'}
+];
+$('#htrack').innerHTML=steps.map((s,i)=>`<article class="step"><div class="pic"><img src="${s.i}" alt=""></div><div class="tx"><b><i>${i+1}</i>${esc(s.t)}</b><p>${esc(s.d)}</p></div></article>`).join('');
+
+const real=[
+ {q:'If you are feeling stuck and want positive changes in your life, this is a great read!',n:'T.F.',w:'Reader, United States'},
+ {q:'I know the Success Codes work, because I already implement the majority of what they are into my life.',n:'Sandra Bellamy',w:'Reader, United Kingdom'},
+ {q:'Enjoyed the thought provoking messages in this book.',n:'Kim M',w:'Reader, Canada'}];
+const tc=t=>`<article class="tcard"><div class="stars" aria-label="5 stars">★★★★★</div><q>${esc(t.q)}</q><footer>${esc(t.n)}<span>${esc(t.w)}</span></footer></article>`;
+const phc=`<article class="tcard phc"><span class="ph">Placeholder</span><q>Client transformation story goes here: a mentorship, retreat or course result in their own words.</q><footer>Client name<span>Program · Location</span></footer></article>`;
+const r1=real.map(tc).join('')+phc, r2=phc+tc(real[1])+phc+tc(real[0]);
+$('#t1').innerHTML=r1+r1;$('#t2').innerHTML=r2+r2;
+
+const gal=[['stage','Lisa speaking at a podium, hand raised'],['crowd','A full room of retreat attendees cheering'],['talk','Lisa presenting at a branded talk series'],['timessq','Lisa in Times Square under her billboard'],['panel','Lisa on stage in a panel conversation'],['podcast','Lisa recording a podcast interview'],['carpet','Lisa on the red carpet']];
+const GL=$('#gal');
+GL.innerHTML=gal.map(([f,a])=>`<figure><img src="img/${f}.webp" alt="${esc(a)}"></figure>`).join('');
+const stepG=d=>GL.scrollBy({left:d*GL.clientWidth*.6,behavior:still?'auto':'smooth'});
+$('#prev').onclick=()=>stepG(-1);$('#next').onclick=()=>stepG(1);
+GL.addEventListener('keydown',e=>{if(e.key==='ArrowRight')stepG(1);if(e.key==='ArrowLeft')stepG(-1)});
+
+/* words: wrap */
+const W=$('#words');W.innerHTML=W.textContent.split(' ').map(w=>`<span>${esc(w)}</span>`).join('');
+const wspans=[...W.children];
+W.parentElement.addEventListener('pointermove',e=>wspans.forEach(s=>{const r=s.getBoundingClientRect();s.classList.toggle('hot',Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY)<130)}));
+W.parentElement.addEventListener('pointerleave',()=>wspans.forEach(s=>s.classList.remove('hot')));
+
+/* contact */
+$('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('lisa@thesovereigncodes.com');e.target.textContent='Copied ✓'}catch(_){e.target.textContent='Select & copy'}setTimeout(()=>e.target.textContent='Copy',2000)});
+$('#join').addEventListener('submit',e=>{e.preventDefault();const n=$('#jname').value.trim(),m=$('#msgs');
+ const me=document.createElement('div');me.className='bub me';me.textContent=n+' · '+$('#jemail').value.trim();m.appendChild(me);
+ const r=document.createElement('div');r.className='bub';r.textContent=`Thanks ${n} ✦ In the live site this adds you to the list. (Draft preview: nothing was sent.)`;setTimeout(()=>m.appendChild(r),500);e.target.reset()});
+
+/* ---------- smooth scroll ---------- */
+let lenis=null;
+if(!still&&window.Lenis&&hasG){
+  lenis=new Lenis({lerp:.09,smoothWheel:true});
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+}
+const go=t=>{const el=typeof t==='string'?$(t):t;if(!el)return;lenis?lenis.scrollTo(el,{offset:-60,duration:1.4}):el.scrollIntoView({behavior:still?'auto':'smooth'})};
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h.length>1&&$(h)){e.preventDefault();go(h==='#top'?document.body:h)}}));
+$('#cue').onclick=()=>go('#work');$('#totop').onclick=()=>lenis?lenis.scrollTo(0,{duration:1.6}):scrollTo({top:0});
+
+/* header hide/show */
+let lastY=0;addEventListener('scroll',()=>{const y=scrollY;$('#hdr').classList.toggle('solid',y>40);$('#hdr').classList.toggle('hide',y>lastY&&y>400);lastY=y},{passive:true});
+
+/* cursor + magnetic */
+if(fine&&!still){
+  const c1=$('#cur'),c2=$('#cur2');let x=innerWidth/2,y=innerHeight/2,x2=x,y2=y;
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY});
+  (function loop(){x2+=(x-x2)*.18;y2+=(y-y2)*.18;c1.style.transform=`translate(${x-4}px,${y-4}px)`;c2.style.transform=`translate(${x2-20}px,${y2-20}px)`;requestAnimationFrame(loop)})();
+  c1.style.left=c2.style.left='0';c1.style.top=c2.style.top='0';
+  $$('a,button,.gbox,.offer').forEach(el=>{el.addEventListener('pointerenter',()=>c2.classList.add('big'));el.addEventListener('pointerleave',()=>c2.classList.remove('big'))});
+  $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+  $$('.offer').forEach(o=>{o.addEventListener('pointermove',e=>{const r=o.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;o.style.transform=`rotateY(${(px-.5)*10}deg) rotateX(${(.5-py)*10}deg)`;o.style.setProperty('--x',px*100+'%');o.style.setProperty('--y',py*100+'%')});o.addEventListener('pointerleave',()=>o.style.transform='')});
+}
+
+/* ---------- three.js helpers ---------- */
+function makeRenderer(canvas){
+  const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+  r.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));
+  r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+  return r;
+}
+function env(r){const pm=new THREE.PMREMGenerator(r);const t=pm.fromScene(new THREE.RoomEnvironment(),.04).texture;pm.dispose();return t}
+function looper(canvas,fn){let on=false,raf=0;const tick=t=>{fn(t/1000);raf=requestAnimationFrame(tick)};
+  const io=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!on){on=true;raf=requestAnimationFrame(tick)}else if(!v&&on){on=false;cancelAnimationFrame(raf)}},{rootMargin:'120px'});io.observe(canvas);return io}
+function fit(r,cam,canvas){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const gold=()=>new THREE.MeshPhysicalMaterial({color:0xd49a2a,metalness:1,roughness:.2,clearcoat:.5,clearcoatRoughness:.15,envMapIntensity:1.15});
+const glass=(tint=0xffffff)=>new THREE.MeshPhysicalMaterial({color:tint,metalness:0,roughness:.04,transmission:1,thickness:1.4,ior:1.45,iridescence:1,iridescenceIOR:1.3,clearcoat:1,transparent:true,opacity:1,envMapIntensity:1.3});
+
+/* ---------- HERO: floating gold & glass ---------- */
+const hero={p:0,mx:0,my:0};
+if(has3){try{
+  const cv=$('#hero3d'),R=makeRenderer(cv),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.1,100);
+  C.position.set(0,0,10);S.environment=env(R);
+  {const d=new THREE.DirectionalLight(0xfff1d0,1.4);d.position.set(3,5,4);S.add(d)}
+  const G=new THREE.Group();S.add(G);
+  const items=[
+    {g:new THREE.TorusKnotGeometry(.62,.2,200,32),m:gold(),p:[-3.4,1.2,-1],s:1},
+    {g:new THREE.SphereGeometry(.75,64,64),m:glass(0xfff6e0),p:[3.3,1.5,-.5],s:1},
+    {g:new THREE.TorusGeometry(.7,.13,48,120),m:gold(),p:[2.9,-1.6,.6],s:1},
+    {g:new THREE.IcosahedronGeometry(.6,0),m:glass(0xe8fff2),p:[-2.9,-1.7,.8],s:1},
+    {g:new THREE.CylinderGeometry(.42,.42,.1,64),m:gold(),p:[-1.4,2.4,-2],s:1},
+    {g:new THREE.SphereGeometry(.32,48,48),m:gold(),p:[1.5,2.6,-1.5],s:1},
+    {g:new THREE.CapsuleGeometry(.22,.7,16,32),m:glass(0xfff0f0),p:[4.3,-.2,-2.5],s:1},
+    {g:new THREE.OctahedronGeometry(.42,0),m:gold(),p:[-4.4,-.3,-2.4],s:1},
+    {g:new THREE.SphereGeometry(.5,64,64),m:glass(0xf4ffe9),p:[-.9,-2.6,1.5],s:1}
+  ].map((o,i)=>{const m=new THREE.Mesh(o.g,o.m);m.position.set(...o.p);m.rotation.set(i,i*.7,0);m.userData={b:new THREE.Vector3(...o.p),sp:.4+Math.random()*.5,ph:i*1.3};G.add(m);return m});
+  if(small)items.forEach(m=>{m.userData.b.x*=.62;m.userData.b.y*=1.15;m.scale.setScalar(.8)});
+  items.forEach(m=>m.position.copy(m.userData.b));
+  const intro={v:0};hero.intro=intro;
+  addEventListener('pointermove',e=>{hero.mx=e.clientX/innerWidth-.5;hero.my=e.clientY/innerHeight-.5},{passive:true});
+  const ro=new ResizeObserver(()=>fit(R,C,cv));ro.observe(cv);fit(R,C,cv);
+  let rx=0,ry=0;
+  const draw=t=>{
+    rx+=(hero.my*.35-rx)*.05;ry+=(hero.mx*.5-ry)*.05;G.rotation.set(rx,ry,0);
+    const e=1+hero.p*1.4,iv=intro.v;
+    items.forEach((m,i)=>{const u=m.userData;
+      m.position.set(u.b.x*e*(.3+.7*iv),u.b.y*e*(.3+.7*iv)+Math.sin(t*u.sp+u.ph)*.18,u.b.z+hero.p*2.5);
+      m.rotation.x+=.004*u.sp;m.rotation.y+=.006*u.sp;m.scale.setScalar((small?.8:1)*iv)});
+    C.position.z=10-hero.p*2;R.render(S,C)};
+  if(still){intro.v=1;draw(0)}else looper(cv,draw);
+}catch(err){console.warn(err)}}
+
+/* ---------- GLOBE ---------- */
+if(has3){try{
+  const cv=$('#globe3d'),box=$('#gbox'),R=makeRenderer(cv),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(32,1,.1,100);
+  C.position.set(0,0,small?9.4:8.6);S.environment=env(R);
+  S.add(new THREE.AmbientLight(0xffffff,.25));const dl=new THREE.DirectionalLight(0xfff0cc,1.6);dl.position.set(-3,3,4);S.add(dl);
+  const G=new THREE.Group();S.add(G);
+  const core=new THREE.Mesh(new THREE.SphereGeometry(1.5,96,96),new THREE.MeshPhysicalMaterial({color:0x0b2218,roughness:.55,metalness:.1,clearcoat:.5,clearcoatRoughness:.4,envMapIntensity:.3}));G.add(core);
+  // gold dots
+  const N=2600,pos=new Float32Array(N*3);for(let i=0;i<N;i++){const y=1-(i+.5)/N*2,r=Math.sqrt(1-y*y),a=i*2.39996;pos.set([Math.cos(a)*r*1.53,y*1.53,Math.sin(a)*r*1.53],i*3)}
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  G.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xe6c574,size:.018,transparent:true,opacity:.75})));
+  // orbit ring
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.05,.012,16,200),gold());ring.rotation.x=1.25;S.add(ring);
+  const ring2=new THREE.Mesh(new THREE.TorusGeometry(2.25,.006,16,200),gold());ring2.rotation.set(1.1,.4,0);S.add(ring2);
+  // glow
+  const gc=document.createElement('canvas');gc.width=gc.height=256;const gx=gc.getContext('2d');const gr=gx.createRadialGradient(128,128,60,128,128,128);gr.addColorStop(0,'rgba(241,215,142,.35)');gr.addColorStop(1,'rgba(241,215,142,0)');gx.fillStyle=gr;gx.fillRect(0,0,256,256);
+  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gc),depthWrite:false,blending:THREE.AdditiveBlending}));glow.scale.set(5.2,5.2,1);glow.position.z=-2.5;S.add(glow);
+  // items on surface
+  const pins=[
+   {n:'Harvard',t:'Spoke at Harvard University',k:1},{n:'UCLA',t:'Spoke at UCLA',k:1,img:'talk'},{n:'Stanford',t:'Spoke at Stanford University',k:1},
+   {n:'Columbia',t:'Spoke at Columbia University',k:1},{n:'Cambridge',t:'Spoke at the University of Cambridge',k:1},{n:'Oxford',t:'Spoke at the University of Oxford',k:1},
+   {n:'Times Square',t:'Book debut on the Nasdaq billboard, New York',k:1,img:'timessq'},{n:'Retreats',t:'Sold-out transformational retreats',img:'crowd'},
+   {n:'Podcasts',t:'Regular guest on podcasts, summits and shows',img:'podcast'},{n:'Panels',t:'Live panels and interview series',img:'panel'},
+   {n:'World tour',t:'World speaking tour',img:'stage'},{n:'ABC · NBC · FOX',t:'Story featured by ABC, NBC and Fox affiliates'},
+   {n:'Digital Journal',t:'Featured in Digital Journal'},{n:'Red carpet',t:'Million Dollar Room red carpet',img:'carpet'},{n:'Masterminds',t:'Masterminds for mission-driven leaders'},{n:'North America tours',t:'Multiple North American tours'}
+  ];
+  const TL=new THREE.TextureLoader(),hits=[];
+  function pill(txt,k){const c=document.createElement('canvas'),x=c.getContext('2d');const f='600 44px Poppins, sans-serif';x.font=f;const w=Math.ceil(x.measureText(txt).width)+64;c.width=w;c.height=88;x.font=f;
+    x.fillStyle=k?'#e8c66f':'#f6f2ea';x.beginPath();x.roundRect?x.roundRect(0,0,w,88,44):x.rect(0,0,w,88);x.fill();x.fillStyle='#141210';x.textBaseline='middle';x.fillText(txt,32,46);
+    const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;return[tx,w/88]}
+  const M=pins.length;
+  pins.forEach((p,i)=>{
+    const y=1-(i+.5)/M*2,r=Math.sqrt(1-y*y),a=i*2.39996+.4,dir=new THREE.Vector3(Math.cos(a)*r,y*.85,Math.sin(a)*r).normalize();
+    const holder=new THREE.Group();holder.position.copy(dir.clone().multiplyScalar(p.img?1.62:1.58));holder.lookAt(dir.clone().multiplyScalar(5));G.add(holder);
+    if(p.img){
+      const tex=TL.load(`img/${p.img}.webp`,t=>{t.encoding=THREE.sRGBEncoding;const ar=t.image.width/t.image.height;mesh.scale.set(Math.min(ar,1.4)*.52,.52,1)});
+      const mesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));mesh.scale.set(.45,.52,1);
+      const frame=new THREE.Mesh(new THREE.PlaneGeometry(1.08,1.08),new THREE.MeshBasicMaterial({color:0xf1d78e,side:THREE.DoubleSide}));frame.position.z=-.004;mesh.add(frame);
+      mesh.userData.t=p.t;holder.add(mesh);hits.push(mesh);
+      const [lt,ar]=pill(p.n,p.k);const lab=new THREE.Mesh(new THREE.PlaneGeometry(ar*.13,.13),new THREE.MeshBasicMaterial({map:lt,transparent:true,side:THREE.DoubleSide}));lab.position.set(0,-.34,.01);lab.userData.t=p.t;holder.add(lab);hits.push(lab);
+    }else{
+      const [lt,ar]=pill(p.n,p.k);const lab=new THREE.Mesh(new THREE.PlaneGeometry(ar*.16,.16),new THREE.MeshBasicMaterial({map:lt,transparent:true,side:THREE.DoubleSide}));lab.userData.t=p.t;holder.add(lab);hits.push(lab);
+      const dot=new THREE.Mesh(new THREE.SphereGeometry(.03,16,16),gold());dot.position.z=-.06;holder.add(dot);
+    }
+  });
+  G.rotation.x=.25;
+  const ro=new ResizeObserver(()=>fit(R,C,cv));ro.observe(cv);fit(R,C,cv);
+  let vy=.0035,vx=0,drag=null,auto=true;
+  box.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,m:0};box.setPointerCapture(e.pointerId)});
+  box.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);G.rotation.y+=dx*.008;G.rotation.x=Math.max(-.9,Math.min(.9,G.rotation.x+dy*.006));vy=dx*.0015;vx=dy*.001;drag.x=e.clientX;drag.y=e.clientY});
+  const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
+  box.addEventListener('pointerup',e=>{const m=drag?drag.m:99;drag=null;if(m>6)return;const r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,C);const h=ray.intersectObjects([core,...hits],false)[0];if(h&&h.object.userData.t){$('#gsel').textContent='✦ '+h.object.userData.t;if(hasG&&!still)gsap.fromTo('#gsel',{y:12,opacity:0},{y:0,opacity:1,duration:.5})}});
+  const draw=t=>{if(!drag){G.rotation.y+=vy;G.rotation.x+=vx;vx*=.94;vy+=(.0035-vy)*.02}ring.rotation.z=t*.15;ring2.rotation.z=-t*.1;R.render(S,C)};
+  if(still)draw(0);else looper(cv,draw);
+}catch(err){console.warn(err)}}
+
+/* ---------- BOOK ---------- */
+const book={p:0};
+if(has3){try{
+  const cv=$('#book3d'),R=makeRenderer(cv),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(30,1,.1,100);
+  C.position.set(0,0,9);S.environment=env(R);
+  S.add(new THREE.AmbientLight(0xffffff,.35));const kl=new THREE.DirectionalLight(0xfff2d6,1.8);kl.position.set(3,4,5);S.add(kl);
+  const W=2,H=3,T=.42;
+  function coverTex(){const c=document.createElement('canvas');c.width=800;c.height=1200;const x=c.getContext('2d');
+    const g=x.createRadialGradient(260,240,40,400,600,900);g.addColorStop(0,'#2b2b2b');g.addColorStop(1,'#040404');x.fillStyle=g;x.fillRect(0,0,800,1200);
+    x.strokeStyle='rgba(201,162,74,.55)';x.lineWidth=4;x.strokeRect(40,40,720,1120);
+    const gg=x.createLinearGradient(0,380,0,700);gg.addColorStop(0,'#fff1c2');gg.addColorStop(.5,'#e3bc63');gg.addColorStop(1,'#a77b25');
+    x.textAlign='center';x.fillStyle='#bfa25a';x.font='600 34px Poppins, sans-serif';x.fillText('L I S A   S T A M P E R',400,200);
+    x.fillStyle=gg;x.font='italic 700 128px "Playfair Display", serif';x.fillText('The',400,470);x.fillText('Success',400,610);x.fillText('Codes',400,750);
+    x.fillStyle='#d9c48c';x.font='500 32px Poppins, sans-serif';x.fillText('Best-selling author',400,1030);
+    const sg=x.createConicGradient?x.createConicGradient(0,640,180):null;x.beginPath();x.arc(640,180,78,0,7);x.fillStyle=sg?(['#f1d78e','#a67c2a','#f1d78e','#a67c2a','#f1d78e'].forEach((c2,i)=>sg.addColorStop(i/4,c2)),sg):'#d8ad55';x.fill();
+    x.fillStyle='#3a2a08';x.font='800 24px Poppins, sans-serif';x.fillText('AWARD',640,172);x.fillText('WINNER',640,202);
+    const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t}
+  function pageTex(){const c=document.createElement('canvas');c.width=800;c.height=1200;const x=c.getContext('2d');x.fillStyle='#fbf7ee';x.fillRect(0,0,800,1200);
+    x.fillStyle='#8a6a1f';x.textAlign='center';x.font='600 30px Poppins, sans-serif';x.fillText('✦',400,330);
+    x.fillStyle='#141210';x.font='italic 500 56px "Playfair Display", serif';['“This powerful book','dismantles the myths','of our conditioning','that have held us','captive.”'].forEach((l,i)=>x.fillText(l,400,460+i*74));
+    x.fillStyle='#5d574e';x.font='500 28px Poppins, sans-serif';x.fillText('Marci Shimoff',400,900);x.font='400 24px Poppins, sans-serif';x.fillText('#1 NY Times best-selling author',400,940);
+    const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
+  function edgeTex(){const c=document.createElement('canvas');c.width=64;c.height=512;const x=c.getContext('2d');for(let i=0;i<64;i+=2){x.fillStyle=i%4?'#efe7d4':'#e0d6bf';x.fillRect(i,0,2,512)}const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
+  const B=new THREE.Group();S.add(B);
+  const black=new THREE.MeshPhysicalMaterial({color:0x0a0a0a,roughness:.35,clearcoat:.8});
+  const pagesM=new THREE.MeshStandardMaterial({map:edgeTex(),roughness:.9});
+  const pageFront=new THREE.MeshStandardMaterial({color:0xfbf7ee,roughness:.9});
+  const block=new THREE.Mesh(new THREE.BoxGeometry(W-.06,H-.08,T-.06),[pagesM,pagesM,pagesM,pagesM,pageFront,pageFront]);block.position.x=.01;B.add(block);
+  const back=new THREE.Mesh(new THREE.BoxGeometry(W,H,.03),black);back.position.z=-T/2;B.add(back);
+  const spine=new THREE.Mesh(new THREE.BoxGeometry(.03,H,T),black);spine.position.x=-W/2;B.add(spine);
+  const hinge=new THREE.Group();hinge.position.set(-W/2,0,T/2);B.add(hinge);
+  let coverMats=[black,black,black,black,black,black];
+  const cover=new THREE.Mesh(new THREE.BoxGeometry(W,H,.03),coverMats);cover.position.x=W/2;hinge.add(cover);
+  const inner=new THREE.Mesh(new THREE.PlaneGeometry(W-.12,H-.14),new THREE.MeshStandardMaterial({color:0xfbf7ee,roughness:.9}));inner.position.set(.01,0,T/2-.025);B.add(inner);
+  const ready=()=>{coverMats[4]=new THREE.MeshPhysicalMaterial({map:coverTex(),roughness:.38,clearcoat:.9,clearcoatRoughness:.2});cover.material=coverMats;inner.material=new THREE.MeshStandardMaterial({map:pageTex(),roughness:.9})};
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(ready,100));
+  const shadow=new THREE.Mesh(new THREE.CircleGeometry(1.6,64),new THREE.MeshBasicMaterial({color:0x3a2a08,transparent:true,opacity:.18}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-2.05;shadow.scale.set(1,.35,1);S.add(shadow);
+  const sp1=new THREE.Mesh(new THREE.TorusGeometry(2.4,.01,8,160),gold());sp1.rotation.x=Math.PI/2;sp1.position.y=-2.02;sp1.scale.set(.7,.7,.7);S.add(sp1);
+  const ro=new ResizeObserver(()=>fit(R,C,cv));ro.observe(cv);fit(R,C,cv);
+  let mx=0,my=0;cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});cv.addEventListener('pointerleave',()=>{mx=my=0});
+  let ry=0,rx=0;
+  const draw=t=>{const p=book.p;
+    const open=Math.max(0,Math.min(1,(p-.35)/.45));
+    ry+=((-.55+p*.55+(open>0?.25*open:0))+mx*.5-ry)*.08;rx+=((.12-p*.08)+my*.3-rx)*.08;
+    B.rotation.set(rx,ry,Math.sin(t*.6)*.02);B.position.set(open*.95,Math.sin(t*.9)*.06,0);
+    hinge.rotation.y=-open*2.6;C.position.z=9-open*.8;sp1.rotation.z=t*.2;R.render(S,C)};
+  if(still){book.p=.4;draw(0)}else looper(cv,draw);
+}catch(err){console.warn(err)}}
+
+/* ---------- GSAP choreography ---------- */
+function splitChars(el){const t=el.textContent;el.textContent='';t.split('').forEach(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c===' '?' ':c;el.appendChild(s)});return[...el.children]}
+function splitHead(h){[...h.childNodes].forEach(n=>{const w=document.createElement('span');w.className='line';const i=document.createElement('span');if(n.nodeType===3){if(!n.textContent.trim())return;i.textContent=n.textContent}else{i.appendChild(n.cloneNode(true))}w.appendChild(i);h.replaceChild(w,n)})}
+function marquee(sel,dur,dir){const el=$(sel);if(!el)return;const parts=dir>0?{xPercent:-50}:{xPercent:0};gsap.fromTo(el,dir>0?{xPercent:0}:{xPercent:-50},{...parts,duration:dur,ease:'none',repeat:-1})}
+
+function start(){
+  const L=$('#loader');
+  if(!hasG||still){L.remove();if(hero.intro)hero.intro.v=1;return}
+  const chars=splitChars($('#bigname'));
+  $$('.split').forEach(splitHead);
+  const tl=gsap.timeline();
+  const n={v:0};
+  tl.to(n,{v:100,duration:1.3,ease:'power2.inOut',onUpdate:()=>$('#lnum').textContent=Math.round(n.v)})
+    .to(L,{yPercent:-100,duration:1,ease:'expo.inOut'})
+    .set(L,{display:'none'})
+    .from(chars,{yPercent:110,rotate:8,opacity:0,duration:1.1,stagger:.035,ease:'expo.out'},'-=.55')
+    .from('#cut',{y:160,opacity:0,duration:1.3,ease:'expo.out'},'<.15')
+    .to(hero.intro||{},{v:1,duration:1.8,ease:'expo.out'},'<.1')
+    .from('.badge',{scale:.4,opacity:0,y:30,duration:.9,stagger:.12,ease:'back.out(1.8)'},'<.4')
+    .from('#hdr,.avail,.cue',{opacity:0,y:-10,duration:.6},'<');
+  // floating badges
+  $$('.badge').forEach((b,i)=>gsap.to(b,{y:'+=14',duration:2.4+i*.3,yoyo:true,repeat:-1,ease:'sine.inOut',delay:2.5}));
+  // hero scroll
+  gsap.to(hero,{p:1,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#bigname',{yPercent:60,scale:.9,opacity:.15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#cut',{yPercent:10,scale:1.08,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  $$('.badge').forEach((b,i)=>gsap.to(b,{x:(i%2?1:-1)*120,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}}));
+  marquee('#press',36,1);marquee('#ftrack',30,1);marquee('#t1',60,1);marquee('#t2',60,-1);
+  // words light up (pinned)
+  gsap.to(wspans,{color:'#f1d78e',stagger:.1,ease:'none',scrollTrigger:{trigger:'#believe',start:'top top',end:'+=120%',scrub:.5,pin:true}});
+  // headings
+  $$('.split').forEach(h=>gsap.from(h.querySelectorAll('.line>span'),{yPercent:110,duration:1.1,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}}));
+  $$('.kick,.lead').forEach(el=>gsap.from(el,{y:24,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%'}}));
+  gsap.utils.toArray('.rv').forEach((el,i)=>gsap.from(el,{y:60,opacity:0,duration:1.1,ease:'expo.out',delay:(i%3)*.08,scrollTrigger:{trigger:el,start:'top 90%'}}));
+  gsap.from('.folder',{y:50,opacity:0,rotate:-4,duration:.9,stagger:.07,ease:'back.out(1.6)',scrollTrigger:{trigger:'#folders',start:'top 85%'}});
+  gsap.from('.stages span,.tags span',{y:16,opacity:0,duration:.5,stagger:.04,scrollTrigger:{trigger:'.stages',start:'top 90%'}});
+  gsap.from('#gbox',{scale:.7,opacity:0,rotate:-20,duration:1.6,ease:'expo.out',scrollTrigger:{trigger:'#gbox',start:'top 85%'}});
+  gsap.from('.gal figure',{x:120,opacity:0,duration:1.1,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:'#gal',start:'top 88%'}});
+  gsap.from('.fbig',{yPercent:60,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.fbig',start:'top 98%'}});
+  gsap.from('.portrait img',{yPercent:20,scale:.9,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.portrait',start:'top 85%'}});
+  // counters
+  $$('.cnt').forEach(b=>{const o={v:0};gsap.to(o,{v:+b.dataset.n,duration:1.6,ease:'power2.out',onUpdate:()=>b.textContent=Math.round(o.v),scrollTrigger:{trigger:b,start:'top 90%'}})});
+  // book: pin and scrub open
+  const mm=gsap.matchMedia();
+  mm.add('(min-width:861px)',()=>{gsap.to(book,{p:1,ease:'none',scrollTrigger:{trigger:'#bookpin',start:'top top',end:'+=130%',scrub:.6,pin:true}})});
+  mm.add('(max-width:860px)',()=>{gsap.to(book,{p:1,ease:'none',scrollTrigger:{trigger:'.bookstage',start:'top 80%',end:'bottom 20%',scrub:.6}})});
+  // process horizontal
+  mm.add('(min-width:901px)',()=>{const tr=$('#htrack');const dist=()=>tr.scrollWidth-innerWidth;
+    gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#process',start:'top top',end:()=>'+='+dist(),scrub:.6,pin:true,invalidateOnRefresh:true}});
+    gsap.utils.toArray('.step img').forEach(im=>gsap.fromTo(im,{scale:1.25},{scale:1,ease:'none',scrollTrigger:{trigger:'#process',start:'top top',end:()=>'+='+dist(),scrub:true}}))});
+  mm.add('(max-width:900px)',()=>{gsap.utils.toArray('.step').forEach(s=>gsap.from(s,{y:60,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:s,start:'top 90%'}}))});
+  // parallax on offer images
+  gsap.utils.toArray('.offer img').forEach(im=>gsap.fromTo(im,{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:im.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+  addEventListener('load',()=>ScrollTrigger.refresh());
+}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(start);
+}
+</script>
+</body>
+</html>
